@@ -26,10 +26,16 @@ def add_stage(name, capacity, location):
     stage_capacities.append(capacity)
     stage_locations.append(location)
 
+def update_stage(stage_choice, newname, newcap, newloc):
+    stage = id_find(stage_choice)
+    validate_stage(newname, newcap, newloc, current_index=stage) # current_index references the overwritten stage, it will not raise a ValueError if the new name and overwritten name are the same (ceri)
+    stage_names[stage] = newname
+    stage_capacities[stage] = newcap
+    stage_locations[stage] = newloc
+
 def id_find(id):
     if id in stage_names:
         return stage_names.index(id)
-
     try:
         number = int(id)
     except (TypeError, ValueError):
