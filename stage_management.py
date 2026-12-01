@@ -12,6 +12,20 @@ stage_names = read_values(1)
 stage_capacities = read_values(4)
 stage_locations = read_values(7)
 
+def view_stage(choice):
+    stage = id_find(choice)
+    return (f'''
+                Stage Name:  {stage_names[stage]}
+                Capacity:    {stage_capacities[stage]}
+                Location:    {stage_locations[stage]}
+                ''')
+
+def add_stage(name, capacity, location):
+    validate_stage(name, capacity, location)
+    stage_names.append(name)
+    stage_capacities.append(capacity)
+    stage_locations.append(location)
+
 def id_find(id):
     if id in stage_names:
         return stage_names.index(id)
@@ -36,13 +50,9 @@ def item_print(action):
         print(f"{stgcount}. {i}")
     return input(f"\nEnter the stage number or the stage name to {action}: ")
 
-def view_stage(choice): ## id_find is used to find
-    stage = id_find(choice)
-    return (f'''
-                Stage Name:  {stage_names[stage]}
-                Capacity:    {stage_capacities[stage]}
-                Location:    {stage_locations[stage]}
-                ''')
+def validate_stage(name, capacity, location, current_index=None):
+    if name == "" or capacity == "" or location == "": # checks that none of the fields are empty (ceri)
+        raise ValueError("Cannot have empty fields for stage name, capacity, or location")
     
     if name in stage_names and (current_index == None or stage_names.index(name) != current_index):
         '''
