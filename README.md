@@ -1,3 +1,13 @@
+# Professional Programming Structure
+
+This section will go over how to structure code in a professional manner, as is asked by the task.
+
+**Pytest:**
+Before any actual code is written, we must import pytest and create the necessary tests, using the variables we created during the planning phase.
+Pytest files will be created in this format:
+
+_test_(component name)_management.py_
+
 # Comment Formatting
 This section contains how comments should be made when programming for this task. Please stick to this agreed upon format:
 
