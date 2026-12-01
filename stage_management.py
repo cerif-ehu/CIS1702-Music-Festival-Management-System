@@ -1,14 +1,55 @@
 with open("stages.txt", "r") as stage_file:
     stages = stage_file.read().splitlines()
 
+
 def read_values(line_number):
     if line_number >= len(stages) or not stages[line_number]:
         return []
     return stages[line_number].split(",")
 
+
 stage_names = read_values(1)
 stage_capacities = read_values(4)
 stage_locations = read_values(7)
+
+def id_find(id):
+    if id in stage_names:
+        return stage_names.index(id)
+
+    try:
+        number = int(id)
+    except (TypeError, ValueError):
+        raise ValueError(f"Unknown stage: {id}") from None
+
+    if number < 1 or number > len(stage_names):
+        raise IndexError(f"Stage number out of range: {number}")
+    return number - 1
+
+def item_print(action):
+    '''
+    This function prints the current stages into enumerated lists in a way that can be found by id_find.
+    It's done this way so that the user has the option to either input the stage name or its number, minimising the risk of user error. (ceri)
+    '''
+    stgcount = 0
+    for i in stage_names:
+        stgcount += 1
+        print(f"{stgcount}. {i}")
+    return input(f"\nEnter the stage number or the stage name to {action}: ")
+
+def view_stage(choice): ## id_find is used to find
+    stage = id_find(choice)
+    return (f'''
+                Stage Name:  {stage_names[stage]}
+                Capacity:    {stage_capacities[stage]}
+                Location:    {stage_locations[stage]}
+                ''')
+    
+    if name in stage_names and (current_index == None or stage_names.index(name) != current_index):
+        '''
+        checks if the stage name already exists in stage_names
+        and for update_stage, it checks if the new stage name is the same as the current stage name (if it is, it won't raise an error) (ceri)
+        '''
+        raise ValueError(f"Stage already exists: {name}")
 
 def main():
     while True:
