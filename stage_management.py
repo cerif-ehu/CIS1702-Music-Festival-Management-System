@@ -1,12 +1,10 @@
 with open("stages.txt", "r") as stage_file:
     stages = stage_file.read().splitlines()
 
-
 def read_values(line_number):
     if line_number >= len(stages) or not stages[line_number]:
         return []
     return stages[line_number].split(",")
-
 
 stage_names = read_values(1)
 stage_capacities = read_values(4)
