@@ -1,48 +1,34 @@
-# Professional Programming Structure
+# Performer Management: Core Component
+### Purpose Description
+This component serves as the central store
+for all performer data within the system. Its
+accuracy is critical to the wider system as it
+is consumed by the Performance Scheduling integration component.
 
-This section will go over how to structure code in a professional manner, as is asked by the task.
+### Features / Functionality
+Users must be able to add, view, update, and delete
+performer record
 
-**Pytest:**
-Before any actual code is written, **we must import pytest and create the necessary tests beforehand**, using the variables we created during the planning phase.
-Pytest files will be created in this format:
+### Data Requirements
+Each performer record must store a name,
+genre, and contact details as a minimum
 
-_test_component_management.py_
 
-(where 'component' is the name of the component you're writing for)
+# Performance Scheduling: Composite Component
+### Purpose Description
+Integrates Performer Management and
+Stage Management to produce and man-
+age the festival’s performance schedule.
+Schedule data is consumed downstream
+by Ticket Sales.
 
-<a href="https://www.youtube.com/watch?v=EgpLj86ZHFQ">This is a useful guide on how to construct pytests.</a>
+### Features / Functionality
+Users must be able to assign performers to stages
+and time slots, view the full schedule, and detect
+scheduling conflicts such as double-bookings.
 
-Each function needs **three** tests each. These are to cover:
-  - Normal data (data that would pass the test)
-  - Erroneous data (data that would cause an error)
-  - Boundary data (data that should pass but does not meet a specific quota)
-
-# Comment Formatting
-This section contains how comments should be made when programming for this task. Please stick to this agreed upon format:
-
-**Single-line Comments:**
-```python
-# Enter Comment Here (Name Of Who Added Comment)
-```
-
-**Multi-line Comments:**
-```python
-"""
-Enter Comment Line 1
-Enter Comment Line 2
-...
-(Name Of Who Added Comment)
-"""
-```
-
-**To-do Comments:**
-```python
-# TODO: Enter Task To-do (Name Of Who Added Comment)
-```
-
-# Variable Naming Rules
-This section contains how variables should be named when programming for this task. Please stick to these agreed-upon naming conventions:
-
-• Use **snake_case** when naming variables
-
-• Give variables appropriate, relevant names
+### Data Requirements
+Requires name and genre from Performer
+Management. Requires stage name, capacity,
+and location from Stage Management. Must
+store performer-to-stage assignment data.
