@@ -8,6 +8,9 @@ def add_vendor(name, food_type, pitch_location, id):
         if id in vendor_records:
             raise ValueError("Vendor ID alreadyexists ")
         
+        if not name or not food_type or not pitch_location:
+            raise ValueError("All Fields must be filled out")
+        
         vendor_records[id] = {
             "Vendor ID": id,
             "Vendor Name": name,
