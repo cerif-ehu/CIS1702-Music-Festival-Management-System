@@ -13,5 +13,7 @@ def test_add_vendor_ValueError():
     
     vendor.vendor_records.clear()
     
+    vendor.add_vendor("Vendor 1", "Pizza", "A", 0)
+    
     with pytest.raises(ValueError):
-        vendor.add_vendor("Vendor 1", "Pizza", "A", "invalid_id")
+        vendor.add_vendor("Vendor 1", "Burgers", "A", 0)
