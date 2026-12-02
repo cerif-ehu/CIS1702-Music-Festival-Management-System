@@ -4,7 +4,9 @@ next_vendor_id = 0
 
 def add_vendor(name, food_type, pitch_location, id):
     """Function that will add vendor information to vendor_records (lucas)"""
-
+    if id in vendor_records:
+        raise ValueError("Vendor ID exists ")
+    
     vendor_records[id] = {
         "Vendor ID": id,
         "Vendor Name": name,
