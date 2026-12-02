@@ -6,23 +6,25 @@ def add_vendor(name, food_type, pitch_location, id):
     """Function that will add vendor information to vendor_records (lucas)"""
     try:
         if id in vendor_records:
-            raise ValueError("Vendor ID alreadyexists ")
-        
-        if not name or not food_type or not pitch_location:
-            raise ValueError("All Fields must be filled out")
-        
+                raise ValueError("Vendor ID alreadyexists ")
+            
+        if not name.strip() or not food_type.strip() or not pitch_location.strip():
+                raise ValueError("All Fields must be filled out")
+            
         vendor_records[id] = {
-            "Vendor ID": id,
-            "Vendor Name": name,
-            "Food Type": food_type,
-            "Pitch Location": pitch_location
-    
-        }
+                "Vendor ID": id,
+                "Vendor Name": name,
+                "Food Type": food_type,
+                "Pitch Location": pitch_location
         
+            }
+            
         id += 1
         return id 
-    except ValueError as error:
-       print(error)
+    
+    except ValueError as error: 
+        raise ValueError(error)
+    
        
 def main(next_vendor_id):
     """main function that main code for vendor management will executed (lucas)"""
@@ -39,10 +41,13 @@ def main(next_vendor_id):
                         """))
         
         if choice == 1:
+                
             vendor_name = input("Eneter Vendor Name:")
             food_type = input("Enter Food Type:")
             pitch_location = input("Enter Pitch Location:")
             next_vendor_id = add_vendor(vendor_name, food_type, pitch_location, next_vendor_id)
+                
+         
             
         elif choice == 2:
             pass
