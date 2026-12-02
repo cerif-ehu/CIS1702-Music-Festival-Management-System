@@ -17,6 +17,27 @@ Each function needs **three** tests each. These are to cover:
   - Erroneous data (data that would cause an error)
   - Boundary data (data that should pass but does not meet a specific quota)
 
+**File Structure**
+
+Core Components:
+  - Vendor Management
+  - Stage Management
+  - Performer Management
+  - Ticket Management
+
+These components go into their corresponding folder within the core_components folder, along with its data file and pytest.
+
+Composite Components
+  - Performance Scheduling
+  - Vendor Allocation
+  - Ticket Sales
+  - Festival Dashboard
+
+These components go in the main directory, and pull functions/data from the core_components folder. Here is an example of this being applied to ticket_management:
+```
+      from core_components.ticket_management import ticket_management
+```
+
 # Comment Formatting
 This section contains how comments should be made when programming for this task. Please stick to this agreed upon format:
 

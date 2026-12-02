@@ -1,5 +1,5 @@
 import pytest
-import stage_management as stage
+import core_components.stage_management.stage_management as stage
 
 def test_view_stage():
 
