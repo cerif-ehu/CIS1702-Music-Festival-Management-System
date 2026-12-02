@@ -41,12 +41,14 @@ def main(next_vendor_id):
                         """))
         
         if choice == 1:
-                
-            vendor_name = input("Eneter Vendor Name:")
-            food_type = input("Enter Food Type:")
-            pitch_location = input("Enter Pitch Location:")
-            next_vendor_id = add_vendor(vendor_name, food_type, pitch_location, next_vendor_id)
-                
+           try:     
+                vendor_name = input("Eneter Vendor Name:")
+                food_type = input("Enter Food Type:")
+                pitch_location = input("Enter Pitch Location:")
+                next_vendor_id = add_vendor(vendor_name, food_type, pitch_location, next_vendor_id)
+            
+           except ValueError as error:
+               print(error)      
          
             
         elif choice == 2:
