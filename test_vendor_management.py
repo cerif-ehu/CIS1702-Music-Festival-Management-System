@@ -8,3 +8,10 @@ def test_add_single_vendor():
     vendor.add_vendor("Vendor 1", "Pizza", "A", 0)
     
     assert vendor.vendor_records == {0: {"Vendor ID": 0, "Vendor Name": "Vendor 1", "Food Type": "Pizza", "Pitch Location": "A"}}
+    
+def test_add_vendor_ValueError():
+    
+    vendor.vendor_records.clear()
+    
+    with pytest.raises(ValueError):
+        vendor.add_vendor("Vendor 1", "Pizza", "A", "invalid_id")
