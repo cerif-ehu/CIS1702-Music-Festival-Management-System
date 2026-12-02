@@ -17,3 +17,9 @@ def test_add_vendor_ValueError():
     
     with pytest.raises(ValueError):
         vendor.add_vendor("Vendor 1", "Burgers", "A", 0)
+        
+def test_add_vendor_no_fields_filled_out():
+    vendor.vendor_records.clear()
+    
+    with pytest.raises(ValueError):
+        vendor.add_vendor("", "", "", 0)
