@@ -21,5 +21,5 @@ def test_add_vendor_ValueError():
 def test_add_vendor_no_fields_filled_out():
     vendor.vendor_records.clear()
     
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match= "All Fields must be filled out"):
         vendor.add_vendor("", "", "", 0)
