@@ -7,7 +7,6 @@ def read_values(line_number):
         return []
     return stages[line_number].split(",")
 
-
 stage_names = read_values(1)
 stage_capacities = read_values(4)
 stage_locations = read_values(7)
@@ -32,6 +31,20 @@ def update_stage(stage_choice, newname, newcap, newloc):
     stage_names[stage] = newname
     stage_capacities[stage] = newcap
     stage_locations[stage] = newloc
+
+def delete_stage(choice):
+    stage = id_find(choice)
+    dname = stage_names.pop(stage)
+    stage_capacities.pop(stage)
+    stage_locations.pop(stage)
+    return dname
+
+def parse(): ## this function is run after each change and syncronises stages.txt with the lists in the session (ceri)
+    with open("stages.txt", "w") as stage_file:
+        names = ",".join(stage_names)
+        capacities = ",".join(stage_capacities)
+        locations = ",".join(stage_locations)
+        stage_file.write(f"Stage Names:\n{names}\n\nStage Capacities:\n{capacities}\n\nStage Locations:\n{locations}")
 
 def id_find(id):
     if id in stage_names:
@@ -59,7 +72,6 @@ def item_print(action):
 def validate_stage(name, capacity, location, current_index=None):
     if name == "" or capacity == "" or location == "": # checks that none of the fields are empty (ceri)
         raise ValueError("Cannot have empty fields for stage name, capacity, or location")
-    
     if name in stage_names and (current_index == None or stage_names.index(name) != current_index):
         '''
         checks if the stage name already exists in stage_names
