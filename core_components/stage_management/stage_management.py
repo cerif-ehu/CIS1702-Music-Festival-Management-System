@@ -50,7 +50,8 @@ def id_find(id):
     '''
     this function is used to translate user input into an index that can be applied to names, stages and locations
     at first it checks if the input is a stage name;
-    if this doesn't work, it tries converting the input into an integer and checking if it could be an index of the stage_names list. (ceri)
+    if this doesn't work, it tries converting the input into an integer and checking if it could be an index of the stage_names list.
+    (ceri)
     '''
     if id in stage_names: # stage name check (ceri)
         return stage_names.index(id)
@@ -65,8 +66,9 @@ def id_find(id):
 
 def item_print(action):
     '''
-    This function prints the current stages into enumerated lists in a way that can be found by id_find.
-    It's done this way so that the user has the option to either input the stage name or its number, minimising the risk of user error. (ceri)
+    this function prints the current stages into enumerated lists in a way that can be found by id_find.
+    it's done this way so that the user has the option to either input the stage name or its number, minimising the risk of user error.
+    (ceri)
     '''
     stgcount = 0
     for i in stage_names:
@@ -80,7 +82,8 @@ def validate_stage(name, capacity, location, current_index=None):
     if name in stage_names and (current_index == None or stage_names.index(name) != current_index):
         '''
         checks if the stage name already exists in stage_names
-        and for update_stage, it checks if the new stage name is the same as the current stage name (if it is, it won't raise an error) (ceri)
+        and for update_stage, it checks if the new stage name is the same as the current stage name (if it is, it won't raise an error)
+        (ceri)
         '''
         raise ValueError(f"Stage already exists: {name}")
 
