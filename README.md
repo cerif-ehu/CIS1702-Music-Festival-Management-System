@@ -3,6 +3,7 @@
 This section will go over how to structure code in a professional manner, as is asked by the task.
 
 **Pytest:**
+
 Before any actual code is written, **we must import pytest and create the necessary tests beforehand**, using the variables we created during the planning phase.
 Pytest files will be created in this format:
 
@@ -17,7 +18,9 @@ Each function needs **three** tests each. These are to cover:
   - Erroneous data (data that would cause an error)
   - Boundary data (data that should pass but does not meet a specific quota)
 
-**File Structure**
+
+
+**File Structure:**
 
 Core Components:
   - Vendor Management
@@ -33,9 +36,9 @@ Composite Components
   - Ticket Sales
   - Festival Dashboard
 
-These components go in the main directory, and pull functions/data from the core_components folder. Here is an example of this being applied to ticket_management:
+These components go in the main directory, and pull functions and data from the core_components folder. Here is an example of this being applied to ticket_management:
 ```
-      from core_components.ticket_management import ticket_management
+from core_components.ticket_management import ticket_management
 ```
 
 # Comment Formatting
