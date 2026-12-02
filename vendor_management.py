@@ -2,7 +2,21 @@
 vendor_records = {}
 next_vendor_id = 0
 
-def main():
+def add_vendor(name, food_type, pitch_location, id):
+    """Function that will add vendor information to vendor_records (lucas)"""
+
+    vendor_records[id] = {
+        "Vendor ID": id,
+        "Vendor Name": name,
+        "Food Type": food_type,
+        "Pitch Location": pitch_location
+ 
+    }
+    
+    id += 1
+    return id 
+    
+def main(next_vendor_id):
     """main function that main code for vendor management will executed (lucas)"""
     while True:
         choice = int(input("""
@@ -17,7 +31,11 @@ def main():
                         """))
         
         if choice == 1:
-            pass
+            vendor_name = input("Eneter Vendor Name:")
+            food_type = input("Enter Food Type:")
+            pitch_location = input("Enter Pitch Location:")
+            next_vendor_id = add_vendor(vendor_name, food_type, pitch_location, next_vendor_id)
+            
         elif choice == 2:
             pass
         elif choice == 3:
@@ -29,4 +47,4 @@ def main():
         
         
 if __name__ == "__main__": #initilizer will call main function when file is exeucuted (lucas)
-    main()
+    main(next_vendor_id)
