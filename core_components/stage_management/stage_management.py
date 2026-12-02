@@ -11,7 +11,7 @@ stage_names = read_values(1)
 stage_capacities = read_values(4)
 stage_locations = read_values(7)
 
-def view_stage(choice):
+def view_stage(choice): # the stage index is found through id_find, and then used to print the corresponding data for names, capacities and locations (ceri)
     stage = id_find(choice)
     return (f'''
                 Stage Name:  {stage_names[stage]}
@@ -32,7 +32,7 @@ def update_stage(stage_choice, newname, newcap, newloc):
     stage_capacities[stage] = newcap
     stage_locations[stage] = newloc
 
-def delete_stage(choice):
+def delete_stage(choice): # 
     stage = id_find(choice)
     dname = stage_names.pop(stage)
     stage_capacities.pop(stage)
@@ -47,16 +47,21 @@ def parse(): ## this function is run after each change and syncronises stages.tx
         stage_file.write(f"Stage Names:\n{names}\n\nStage Capacities:\n{capacities}\n\nStage Locations:\n{locations}")
 
 def id_find(id):
-    if id in stage_names:
+    '''
+    this function is used to translate user input into an index that can be applied to names, stages and locations
+    at first it checks if the input is a stage name;
+    if this doesn't work, it tries converting the input into an integer and checking if it could be an index of the stage_names list. (ceri)
+    '''
+    if id in stage_names: # stage name check (ceri)
         return stage_names.index(id)
     try:
-        number = int(id)
+        number = int(id) # list integer check (ceri)
     except (TypeError, ValueError):
         raise ValueError(f"Unknown stage: {id}") from None
 
     if number < 1 or number > len(stage_names):
         raise IndexError(f"Stage number out of range: {number}")
-    return number - 1
+    return number - 1 # subtracts 1 as lists start at 0, but item_print starts from 1 (ceri)
 
 def item_print(action):
     '''
@@ -67,7 +72,7 @@ def item_print(action):
     for i in stage_names:
         stgcount += 1
         print(f"{stgcount}. {i}")
-    return input(f"\nEnter the stage number or the stage name to {action}: ")
+    return input(f"\nEnter the stage number or the stage name to {action}: ") # the action parameter is to end the sentence with the purpose of the function e.g. "update it", "delete it" (ceri)
 
 def validate_stage(name, capacity, location, current_index=None):
     if name == "" or capacity == "" or location == "": # checks that none of the fields are empty (ceri)
