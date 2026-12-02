@@ -4,20 +4,23 @@ next_vendor_id = 0
 
 def add_vendor(name, food_type, pitch_location, id):
     """Function that will add vendor information to vendor_records (lucas)"""
-    if id in vendor_records:
-        raise ValueError("Vendor ID exists ")
+    try:
+        if id in vendor_records:
+            raise ValueError("Vendor ID alreadyexists ")
+        
+        vendor_records[id] = {
+            "Vendor ID": id,
+            "Vendor Name": name,
+            "Food Type": food_type,
+            "Pitch Location": pitch_location
     
-    vendor_records[id] = {
-        "Vendor ID": id,
-        "Vendor Name": name,
-        "Food Type": food_type,
-        "Pitch Location": pitch_location
- 
-    }
-    
-    id += 1
-    return id 
-    
+        }
+        
+        id += 1
+        return id 
+    except ValueError as error:
+       print(error)
+       
 def main(next_vendor_id):
     """main function that main code for vendor management will executed (lucas)"""
     while True:
