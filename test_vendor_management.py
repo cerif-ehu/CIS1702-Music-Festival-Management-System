@@ -7,7 +7,10 @@ def test_add_single_vendor():
     vendor.vendor_records.clear()
     vendor.add_vendor("Vendor 1", "Pizza", "A", 0)
     
-    assert vendor.vendor_records == {0: {"Vendor ID": 0, "Vendor Name": "Vendor 1", "Food Type": "Pizza", "Pitch Location": "A"}}
+    assert vendor.vendor_records == {0: {"Vendor ID": 0, 
+                                         "Vendor Name": "Vendor 1",
+                                         "Food Type": "Pizza", 
+                                         "Pitch Location": "A"}}
     
 def test_add_vendor_ValueError():
     
@@ -23,3 +26,15 @@ def test_add_vendor_no_fields_filled_out():
     
     with pytest.raises(ValueError, match= "All Fields must be filled out"):
         vendor.add_vendor("", "", "", 0)
+        
+def test_delete_vendor():
+    vendor.vendor_records.clear()
+    
+    vendor.add_vendor("Vendor 1", "Pizza", "A", 0)
+    vendor.add_vendor("Vendor 2", "Burgers", "B", 1)
+    vendor.delete_vendor(0)
+    
+    assert vendor.vendor_records == {1: {"Vendor ID": 1, 
+                                         "Vendor Name": "Vendor 2", 
+                                         "Food Type": "Burgers", 
+                                         "Pitch Location": "B"}}
