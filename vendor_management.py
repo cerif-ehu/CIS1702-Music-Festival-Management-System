@@ -35,7 +35,7 @@ def delete_vendor(deleting):
         raise KeyError("Vendor ID not in records")
     
 def view_vendor(viewing):
-    
+    "This function will print out items in dictionary one by one for chosen vendor (lucas)"
     if viewing not in vendor_records:
         raise KeyError("Vendor ID not in Record")
     
@@ -60,6 +60,7 @@ def main(next_vendor_id):
                         """))
         
         if choice == 1:
+            #catches ValueError from add_vendor (lucas)
            try:     
                 vendor_name = input("Eneter Vendor Name:")
                 food_type = input("Enter Food Type:")
@@ -71,6 +72,7 @@ def main(next_vendor_id):
          
             
         elif choice == 2:
+            #catches KeyError and ValueError inside of delete_vendor (lucas)
             try:
                 deleting = input("Enter Vendor ID to delete: ")
                 delete_vendor(deleting)
@@ -79,6 +81,7 @@ def main(next_vendor_id):
                 print(error)
                 
         elif choice == 3:
+            #catches KeyError from view_vendor (lucas)
             try:
                 viewing = input("Eneter Vendor ID to view")
                 print(view_vendor(viewing))
