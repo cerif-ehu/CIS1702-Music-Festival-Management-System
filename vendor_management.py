@@ -34,10 +34,13 @@ def delete_vendor(deleting):
     else:
         raise KeyError("Vendor ID not in records")
     
-def vendor_view(viewing):
+def view_vendor(viewing):
     
+    output = ""
     for key, value in vendor_records[viewing].items():
-        print(f"{key} : {value}")
+        output += (f"{key}: {value}\n")
+    
+    return output 
 
 def main(next_vendor_id):
     """main function that main code for vendor management will executed (lucas)"""
@@ -73,7 +76,9 @@ def main(next_vendor_id):
                 print(error)
                 
         elif choice == 3:
-            pass 
+            viewing = input("Eneter Vendor ID to view")
+            print(view_vendor(viewing))
+            
         elif choice == 4:
             pass 
         elif choice == 5:
