@@ -30,6 +30,8 @@ def delete_vendor(deleting):
     
     if deleting in vendor_records:
         del vendor_records[deleting]
+    else:
+        raise KeyError("Vendor ID not in records")
       
 def main(next_vendor_id):
     """main function that main code for vendor management will executed (lucas)"""
