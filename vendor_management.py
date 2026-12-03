@@ -27,12 +27,15 @@ def add_vendor(name, food_type, pitch_location, id):
     
 def delete_vendor(deleting):
     """Function to delete a chosen vendor from vendor_records (lucas)"""
-    
+
+    if not int(deleting):
+        raise ValueError("Please enter a whole number")
+        
     if deleting in vendor_records:
         del vendor_records[deleting]
     else:
         raise KeyError("Vendor ID not in records")
-      
+    
 def main(next_vendor_id):
     """main function that main code for vendor management will executed (lucas)"""
     while True:
