@@ -53,8 +53,8 @@ def main(next_vendor_id):
                                 
                                 1. Add a vendor
                                 2. Delete a vendor
-                                3. Update a vendor
-                                4. View a vendor 
+                                3. view a vendor
+                                4. Update a vendor 
                                 5. exit 
                         
                         """))
@@ -79,9 +79,12 @@ def main(next_vendor_id):
                 print(error)
                 
         elif choice == 3:
-            viewing = input("Eneter Vendor ID to view")
-            print(view_vendor(viewing))
-            
+            try:
+                viewing = input("Eneter Vendor ID to view")
+                print(view_vendor(viewing))
+            except KeyError as error:
+                print(error)
+                
         elif choice == 4:
             pass 
         elif choice == 5:
