@@ -53,7 +53,7 @@ def view_vendor(viewing):
 def update_vendor(name, food_type, pitch_location, updating):
     
     vendor_records[updating] = {"Vendor ID": updating,
-                                "vendor Name": name,
+                                "Vendor Name": name,
                                 "Food Type": food_type,
                                 "Pitch Location": pitch_location}
 
