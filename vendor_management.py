@@ -25,7 +25,12 @@ def add_vendor(name, food_type, pitch_location, id):
     except ValueError as error: 
         raise ValueError(error)
     
-       
+def delete_vendor(deleting):
+    """Function to delete a chosen vendor from vendor_records (lucas)"""
+    
+    if deleting in vendor_records:
+        del vendor_records[deleting]
+      
 def main(next_vendor_id):
     """main function that main code for vendor management will executed (lucas)"""
     while True:
@@ -52,7 +57,10 @@ def main(next_vendor_id):
          
             
         elif choice == 2:
-            pass
+            
+            deleting = int(input("Enter Vendor ID to delete: "))
+            delete_vendor(deleting)
+            
         elif choice == 3:
             pass 
         elif choice == 4:
