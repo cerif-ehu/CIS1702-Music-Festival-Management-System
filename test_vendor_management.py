@@ -70,3 +70,10 @@ def test_view_vendor_not_in_record():
     with pytest.raises(KeyError, match = "Vendor ID not in Record"):
         vendor.view_vendor(1)
         
+def test_view_vendor_empty_feild():
+    vendor.vendor_records.clear()
+                
+    vendor.add_vendor("Vendor 1", "Pizza", "A", 0)
+    
+    with pytest.raises(ValueError, match = "Please enter a whole number"):
+        vendor.view_vendor("")
