@@ -21,9 +21,7 @@ def add_vendor(name, food_type, pitch_location, id):
             
     id += 1
     return id 
-    
-
-    
+        
 def delete_vendor(deleting):
     """Function to delete a chosen vendor from vendor_records (lucas)"""
     try:
@@ -36,6 +34,11 @@ def delete_vendor(deleting):
     else:
         raise KeyError("Vendor ID not in records")
     
+def vendor_view(viewing):
+    
+    for key, value in vendor_records[viewing].items():
+        print(f"{key} : {value}")
+
 def main(next_vendor_id):
     """main function that main code for vendor management will executed (lucas)"""
     while True:
