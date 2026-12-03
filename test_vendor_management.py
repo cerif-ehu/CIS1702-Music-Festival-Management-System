@@ -51,3 +51,13 @@ def test_delete_vendor_empty_feild():
     
     with pytest.raises(ValueError, match = "Please enter a whole number"):
         vendor.delete_vendor("")
+        
+def test_view_vendor():
+    vendor.vendor_records.clear()
+        
+    vendor.add_vendor("Vendor 1", "Pizza", "A", 0)
+    
+    assert vendor.view_vendor(0) == ("Vendor ID: 0\n"
+                                     "Vendor Name: Vendor 1\n"
+                                     "Food Type: Pizza\n"
+                                     "Pitch Location: A\n")
