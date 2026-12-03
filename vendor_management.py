@@ -28,7 +28,7 @@ def add_vendor(name, food_type, pitch_location, id):
 def delete_vendor(deleting):
     """Function to delete a chosen vendor from vendor_records (lucas)"""
 
-    if not int(deleting):
+    if not isinstance(deleting, int): #isinstance returns True if deleting is an integer
         raise ValueError("Please enter a whole number")
         
     if deleting in vendor_records:
