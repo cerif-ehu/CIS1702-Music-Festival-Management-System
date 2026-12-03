@@ -61,3 +61,12 @@ def test_view_vendor():
                                      "Vendor Name: Vendor 1\n"
                                      "Food Type: Pizza\n"
                                      "Pitch Location: A\n")
+    
+def test_view_vendor_not_in_record():
+    vendor.vendor_records.clear()
+            
+    vendor.add_vendor("Vendor 1", "Pizza", "A", 0)
+    
+    with pytest.raises(KeyError, match = "Vendor ID not in Record"):
+        vendor.view_vendor(1)
+        
