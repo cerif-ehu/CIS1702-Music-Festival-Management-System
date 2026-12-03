@@ -77,3 +77,16 @@ def test_view_vendor_empty_feild():
     
     with pytest.raises(ValueError, match = "Please enter a whole number"):
         vendor.view_vendor("")
+        
+def test_update_vendor():
+    vendor.vendor_records.clear()
+                    
+    vendor.add_vendor("Vendor 1", "Pizza", "A", 0)
+    
+    vendor.update_vendor("Vendor 1", "Burgers", "B", 0)
+    assert vendor.vendor_records == {0: {
+                                            "Vendor ID" : 0,
+                                            "Vendor Name": "Vendor 1",
+                                            "Food Type": "Burgers",
+                                            "Pitch Location": "B"
+                                         }}
