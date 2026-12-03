@@ -50,6 +50,13 @@ def view_vendor(viewing):
     
     return output 
 
+def update_vendor(name, food_type, pitch_location, updating):
+    
+    vendor_records[updating] = {"Vendor ID": updating,
+                                "vendor Name": name,
+                                "Food Type": food_type,
+                                "Pitch Location": pitch_location}
+
 def main(next_vendor_id):
     """main function that main code for vendor management will executed (lucas)"""
     while True:
