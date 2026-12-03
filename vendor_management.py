@@ -36,6 +36,9 @@ def delete_vendor(deleting):
     
 def view_vendor(viewing):
     
+    if viewing not in vendor_records:
+        raise KeyError("Vendor ID not in Record")
+    
     output = ""
     for key, value in vendor_records[viewing].items():
         output += (f"{key}: {value}\n")
