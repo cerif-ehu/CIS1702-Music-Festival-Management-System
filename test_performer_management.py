@@ -15,3 +15,9 @@ def test_add_performer():
         "Genre": "test_genre",
         "Email": "test_email"
     }}
+
+def test_add_performer_empty_fields():
+    performer.performer_records.clear()
+    
+    with pytest.raises(ValueError, match="All fields must be filled out"):
+        performer.add_performer("", "", "", 0)
