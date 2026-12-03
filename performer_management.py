@@ -11,6 +11,11 @@ performer_records = {
 
 # Performer Management Options Functions (Ashleigh)
 def add_performer(name, genre, email, performer_id):
+
+    # Checks If Any Fields Entered Are Empty (Ashleigh)
+    if (not name.strip()) or (not genre.strip()) or (not email.strip()):
+        raise ValueError("All fields must be filled out")
+    
     performer_records[performer_id] = {
         "Name": name,
         "Genre": genre,
@@ -35,6 +40,7 @@ def main():
                                 
                                 Selected Numbered Option: """))
 
+    # Decide Which Performer Management Option Was Selected (Ashleigh)
     if performer_choice == 1:
         name = str(input("Enter Performer Name: "))
         genre = str(input("Enter Music Genre: "))
