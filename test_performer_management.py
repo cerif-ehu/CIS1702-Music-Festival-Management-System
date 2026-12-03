@@ -11,7 +11,7 @@ def test_add_performer():
     performer.add_performer("test_name", "test_genre", "test_email", 0)
     
     assert performer.performer_records == {0:{
-        "Name": performer.name,
-        "Genre": performer.genre,
-        "Email": performer.email
+        "Name": "test_name",
+        "Genre": "test_genre",
+        "Email": "test_email"
     }}
