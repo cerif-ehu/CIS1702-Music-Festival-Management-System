@@ -36,6 +36,11 @@ def delete_vendor(deleting):
     
 def view_vendor(viewing):
     "This function will print out items in dictionary one by one for chosen vendor (lucas)"
+    try:
+        int(viewing)
+    except ValueError:
+        raise ValueError("Please enter a whole number")
+    
     if viewing not in vendor_records:
         raise KeyError("Vendor ID not in Record")
     
