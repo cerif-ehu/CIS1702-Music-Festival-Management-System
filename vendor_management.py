@@ -4,14 +4,14 @@ next_vendor_id = 0
 
 def add_vendor(name, food_type, pitch_location, id):
     """Function that will add vendor information to vendor_records (lucas)"""
-    try:
-        if id in vendor_records:
+    
+    if id in vendor_records:
                 raise ValueError("Vendor ID alreadyexists ")
             
-        if not name.strip() or not food_type.strip() or not pitch_location.strip():
+    if not name.strip() or not food_type.strip() or not pitch_location.strip():
                 raise ValueError("All Fields must be filled out")
             
-        vendor_records[id] = {
+    vendor_records[id] = {
                 "Vendor ID": id,
                 "Vendor Name": name,
                 "Food Type": food_type,
@@ -19,18 +19,18 @@ def add_vendor(name, food_type, pitch_location, id):
         
             }
             
-        id += 1
-        return id 
+    id += 1
+    return id 
     
-    except ValueError as error: 
-        raise ValueError(error)
+
     
 def delete_vendor(deleting):
     """Function to delete a chosen vendor from vendor_records (lucas)"""
-
-    if not isinstance(deleting, int): #isinstance returns True if deleting is an integer
+    try:
+        int(deleting)
+    except ValueError:
         raise ValueError("Please enter a whole number")
-        
+    
     if deleting in vendor_records:
         del vendor_records[deleting]
     else:
@@ -62,10 +62,13 @@ def main(next_vendor_id):
          
             
         elif choice == 2:
+            try:
+                deleting = input("Enter Vendor ID to delete: ")
+                delete_vendor(deleting)
             
-            deleting = int(input("Enter Vendor ID to delete: "))
-            delete_vendor(deleting)
-            
+            except (KeyError, ValueError) as error:
+                print(error)
+                
         elif choice == 3:
             pass 
         elif choice == 4:
