@@ -46,3 +46,8 @@ def test_delete_vendor_not_in_records():
    
     with pytest.raises(KeyError, match = "Vendor ID not in records"):
         vendor.delete_vendor(1)
+        
+def test_delete_vendor_empty_feild():
+    
+    with pytest.raises(ValueError, match = "Please enter a whole number"):
+        vendor.delete_vendor("")
