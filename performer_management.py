@@ -3,6 +3,23 @@ This file will be used to store the code for the performer management core compo
 (Ashleigh)
 """
 
+# Performer Records Dictionary (Ashleigh)
+performer_id = 0
+
+performer_records = {
+}
+
+# Performer Management Options Functions (Ashleigh)
+def add_performer(name, genre, email):
+    performer_records[performer_id] = {
+        "Name": name,
+        "Genre": genre,
+        "Email": email
+    }
+    
+    print("Added the following performer record:")
+    print(f"{performer_id}: {performer_records[performer_id]}")
+
 # Performer Management Panel Mainloop (Ashleigh)
 performer_choice = int(input("""
                              // Performer Management Panel //
@@ -16,3 +33,11 @@ performer_choice = int(input("""
                              5: Exit
                              
                              Selected Numbered Option: """))
+
+if performer_choice == 1:
+    name = str(input("Enter Performer Name: "))
+    genre = str(input("Enter Music Genre: "))
+    email = str(input("Enter Contact Email: "))
+    performer_id += 1
+    
+    add_performer(name, genre, email)
