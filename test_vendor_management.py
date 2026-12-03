@@ -38,3 +38,11 @@ def test_delete_vendor():
                                          "Vendor Name": "Vendor 2", 
                                          "Food Type": "Burgers", 
                                          "Pitch Location": "B"}}
+    
+def test_delete_vendor_not_in_records():
+    vendor.vendor_records.clear()
+    
+    vendor.add_vendor("Vendor 1", "Pizza", "A", 0)
+   
+    with pytest.raises(KeyError, match = "Vendor ID not in records"):
+        vendor.delete_vendor(1)
