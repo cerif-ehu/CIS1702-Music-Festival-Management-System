@@ -10,7 +10,7 @@ performer_records = {
 }
 
 # Performer Management Options Functions (Ashleigh)
-def add_performer(name, genre, email):
+def add_performer(name, genre, email, performer_id):
     performer_records[performer_id] = {
         "Name": name,
         "Genre": genre,
@@ -20,24 +20,28 @@ def add_performer(name, genre, email):
     print("Added the following performer record:")
     print(f"{performer_id}: {performer_records[performer_id]}")
 
-# Performer Management Panel Mainloop (Ashleigh)
-performer_choice = int(input("""
-                             // Performer Management Panel //
-                             
-                             Please select a numbered option:
-                             
-                             1: Add Performer Record
-                             2: View Performer Record
-                             3: Update Performer Record
-                             4: Delete Performer Record
-                             5: Exit
-                             
-                             Selected Numbered Option: """))
+# Performer Management Mainloop (Ashleigh)
+def main():
+    performer_choice = int(input("""
+                                // Performer Management Panel //
+                                
+                                Please select a numbered option:
+                                
+                                1: Add Performer Record
+                                2: View Performer Record
+                                3: Update Performer Record
+                                4: Delete Performer Record
+                                5: Exit
+                                
+                                Selected Numbered Option: """))
 
-if performer_choice == 1:
-    name = str(input("Enter Performer Name: "))
-    genre = str(input("Enter Music Genre: "))
-    email = str(input("Enter Contact Email: "))
-    performer_id += 1
-    
-    add_performer(name, genre, email)
+    if performer_choice == 1:
+        name = str(input("Enter Performer Name: "))
+        genre = str(input("Enter Music Genre: "))
+        email = str(input("Enter Contact Email: "))
+        performer_id += 1
+        
+        add_performer(name, genre, email, performer_id)
+        
+if __name__ == ("__main__"):
+    main()
