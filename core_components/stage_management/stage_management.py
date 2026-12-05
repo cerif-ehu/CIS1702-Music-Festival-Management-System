@@ -1,5 +1,10 @@
-with open("stages.txt", "r") as stage_file:
-    stages = stage_file.read().splitlines()
+try:
+    with open("stages.txt", "r") as stage_file:
+        stages = stage_file.read().splitlines()
+except FileNotFoundError:
+    stages = ["Stage Names:", "", "", "Stage Capacities:", "", "", "Stage Locations:", "", ""]
+    with open("stages.txt", "w") as stage_file:
+        stage_file.write("\n".join(stages))
 
 
 def read_values(line_number):

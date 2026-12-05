@@ -1,5 +1,5 @@
 import pytest
-import core_components.stage_management.stage_management as stage
+import stage_management as stage
 
 def test_view_stage():
 
@@ -95,7 +95,7 @@ def test_update_stage():
     assert stage.stage_capacities == ["2000"]
     assert stage.stage_locations == ["B"]
     
-def test_stage_update_out_of_range():
+def test_update_out_of_range():
     stage.stage_names[:] = ["stage 1"]
     stage.stage_capacities[:] = ["1000"]
     stage.stage_locations[:] = ["A"]
@@ -103,7 +103,7 @@ def test_stage_update_out_of_range():
     with pytest.raises(IndexError):
         stage.update_stage(2, "stage 2", "2000", "B")
         
-def test_stage_update_not_in_list():
+def test_update_not_in_list():
     stage.stage_names[:] = ["stage 1"]
     stage.stage_capacities[:] = ["1000"]
     stage.stage_locations[:] = ["A"]
@@ -111,6 +111,14 @@ def test_stage_update_not_in_list():
     with pytest.raises(ValueError):
         stage.update_stage("nonexistent stage", "stage 2", "2000", "B")
 
-def test_stage_update_empty():
+def test_update_same_stage(): # tests if duplicate stage names are allowed (ceri)
+    stage.stage_names[:] = ["stage 1", "stage 2"]
+    stage.stage_capacities[:] = ["1000", "2000"]
+    stage.stage_locations[:] = ["A", "B"]
+
+    with pytest.raises(ValueError):
+        stage.update_stage(2, "stage 1", "2000", "B")
+
+def test_update_empty():
     with pytest.raises(ValueError):
         stage.update_stage(1, "", "", "")
