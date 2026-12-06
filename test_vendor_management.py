@@ -96,3 +96,15 @@ def test_update_not_in_record():
                         
      with pytest.raises(KeyError, match = "Vendor not in record"):
          vendor.update_vendor("Vendor 1", "Burgers", "B", 0)
+         
+         
+def test_update_vendor_field_empty():
+    vendor.vendor_records.clear()
+    
+    vendor.add_vendor("Vendor 1", "Pizza", "A", 0)
+    
+    with pytest.raises(ValueError, match = "All fields must be filled out"):
+        vendor.update_vendor("","","",0)
+    
+    with pytest.raises(ValueError, match = "Vendor ID must be an integer"):
+        vendor.update_vendor("Vendor 1", "Burger", "B", "a")
