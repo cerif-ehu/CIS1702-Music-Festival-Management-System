@@ -73,59 +73,61 @@ def update_vendor(name, food_type, pitch_location, updating):
 def main(next_vendor_id):
     """main function that main code for vendor management will executed (lucas)"""
     while True:
-        choice = int(input("""
-                                Select an option:
-                                
-                                1. Add a vendor
-                                2. Delete a vendor
-                                3. view a vendor
-                                4. Update a vendor 
-                                5. exit 
-                        
-                        """))
-        
-        if choice == 1:
-            #catches ValueError from add_vendor (lucas)
-           try:     
-                vendor_name = input("Eneter Vendor Name:")
-                food_type = input("Enter Food Type:")
-                pitch_location = input("Enter Pitch Location:")
-                next_vendor_id = add_vendor(vendor_name, food_type, pitch_location, next_vendor_id)
+        try:
+            choice = int(input("""
+                                    Select an option:
+                                    
+                                    1. Add a vendor
+                                    2. Delete a vendor
+                                    3. view a vendor
+                                    4. Update a vendor 
+                                    5. exit 
+                            
+                            """))
             
-           except ValueError as error:
-               print(error)      
-         
+            if choice == 1:
+                #catches ValueError from add_vendor (lucas)
+                try:     
+                        vendor_name = input("Eneter Vendor Name:")
+                        food_type = input("Enter Food Type:")
+                        pitch_location = input("Enter Pitch Location:")
+                        next_vendor_id = add_vendor(vendor_name, food_type, pitch_location, next_vendor_id)
+                    
+                except ValueError as error:
+                    print(error)      
             
-        elif choice == 2:
-            #catches KeyError and ValueError inside of delete_vendor (lucas)
-            try:
-                deleting = input("Enter Vendor ID to delete: ")
-                delete_vendor(deleting)
-            
-            except (KeyError, ValueError) as error:
-                print(error)
                 
-        elif choice == 3:
-            #catches KeyError from view_vendor (lucas)
-            try:
-                viewing = input("Enter Vendor ID to view")
-                print(view_vendor(viewing))
-            except KeyError as error:
-                print(error)
+            elif choice == 2:
+                #catches KeyError and ValueError inside of delete_vendor (lucas)
+                try:
+                    deleting = input("Enter Vendor ID to delete: ")
+                    delete_vendor(deleting)
                 
-        elif choice == 4:
-            
-            try:
-                updating = input("Enter Vendor ID to update: ")
-                vendor_name = input("Enter Vendor Name: ")
-                food_type = input("Enter Vendor Food Type: ")
-                pitch_location = input("Enter Pitch location: ")
-                print(update_vendor(vendor_name, food_type, pitch_location, updating))
-            except (KeyError, ValueError) as error:
-                print(error)
-        elif choice == 5:
-            break
-        
+                except (KeyError, ValueError) as error:
+                    print(error)
+                    
+            elif choice == 3:
+                #catches KeyError from view_vendor (lucas)
+                try:
+                    viewing = input("Enter Vendor ID to view")
+                    print(view_vendor(viewing))
+                except KeyError as error:
+                    print(error)
+                    
+            elif choice == 4:
+                
+                try:
+                    updating = input("Enter Vendor ID to update: ")
+                    vendor_name = input("Enter Vendor Name: ")
+                    food_type = input("Enter Vendor Food Type: ")
+                    pitch_location = input("Enter Pitch location: ")
+                    print(update_vendor(vendor_name, food_type, pitch_location, updating))
+                except (KeyError, ValueError) as error:
+                    print(error)
+            elif choice == 5:
+                break
+        except ValueError:
+            print("enter a whole number")
         
 if __name__ == "__main__": #initilizer will call main function when file is exeucuted (lucas)
     main(next_vendor_id)
