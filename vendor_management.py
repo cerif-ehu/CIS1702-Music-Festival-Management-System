@@ -51,7 +51,7 @@ def view_vendor(viewing):
     return output 
 
 def update_vendor(name, food_type, pitch_location, updating):
-    
+    """This code will update the chosen Vendors Information (lucas )"""
     try:
         int(updating)
         
@@ -108,13 +108,21 @@ def main(next_vendor_id):
         elif choice == 3:
             #catches KeyError from view_vendor (lucas)
             try:
-                viewing = input("Eneter Vendor ID to view")
+                viewing = input("Enter Vendor ID to view")
                 print(view_vendor(viewing))
             except KeyError as error:
                 print(error)
                 
         elif choice == 4:
-            break
+            
+            try:
+                updating = input("Enter Vendor ID to update: ")
+                vendor_name = input("Enter Vendor Name: ")
+                food_type = input("Enter Vendor Food Type: ")
+                pitch_location = input("Enter Pitch location: ")
+                print(update_vendor(vendor_name, food_type, pitch_location, updating))
+            except (KeyError, ValueError) as error:
+                print(error)
         elif choice == 5:
             break
         
