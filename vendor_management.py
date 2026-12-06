@@ -52,10 +52,13 @@ def view_vendor(viewing):
 
 def update_vendor(name, food_type, pitch_location, updating):
     
-    vendor_records[updating] = {"Vendor ID": updating,
-                                "Vendor Name": name,
-                                "Food Type": food_type,
-                                "Pitch Location": pitch_location}
+    if updating in vendor_records:
+        vendor_records[updating] = {"Vendor ID": updating,
+                                    "Vendor Name": name,
+                                    "Food Type": food_type,
+                                    "Pitch Location": pitch_location}
+    else:
+       raise KeyError("Vendor not in records")
 
 def main(next_vendor_id):
     """main function that main code for vendor management will executed (lucas)"""
