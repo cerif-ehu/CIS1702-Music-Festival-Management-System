@@ -106,5 +106,5 @@ def test_update_vendor_field_empty():
     with pytest.raises(ValueError, match = "All fields must be filled out"):
         vendor.update_vendor("","","",0)
     
-    with pytest.raises(ValueError, match = "Vendor ID must be an integer"):
+    with pytest.raises(ValueError, match = "Vendor ID must be a whole number"):
         vendor.update_vendor("Vendor 1", "Burger", "B", "a")
