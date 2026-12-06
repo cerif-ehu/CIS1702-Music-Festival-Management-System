@@ -90,3 +90,11 @@ def test_update_vendor():
                                             "Food Type": "Burgers",
                                             "Pitch Location": "B"
                                          }}
+    
+def test_update_not_in_record():
+     vendor.vendor_records.clear()
+                        
+     vendor.add_vendor("Vendor 1", "Pizza", "A", 0)
+     
+     with pytest.raises(KeyError, match = "Vendor not in record"):
+         vendor.update_vendor("Vendor 1", "Burgers", "B", 0)
