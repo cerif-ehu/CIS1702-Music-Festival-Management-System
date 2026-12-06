@@ -52,14 +52,24 @@ def view_vendor(viewing):
 
 def update_vendor(name, food_type, pitch_location, updating):
     
-    if updating in vendor_records:
-        vendor_records[updating] = {"Vendor ID": updating,
-                                    "Vendor Name": name,
-                                    "Food Type": food_type,
-                                    "Pitch Location": pitch_location}
-    else:
-       raise KeyError("Vendor not in records")
-
+    try:
+        int(updating)
+        
+    except:
+        raise ValueError("Vendor ID must be a whole number")
+    
+    if name.strip() or food_type.strip() or pitch_location.strip():
+        if updating in vendor_records:
+            vendor_records[updating] = {"Vendor ID": updating,
+                                        "Vendor Name": name,
+                                        "Food Type": food_type,
+                                        "Pitch Location": pitch_location}
+        else:
+            raise KeyError("Vendor not in records")
+        
+    else: 
+        raise ValueError("All fields must be filled out")
+    
 def main(next_vendor_id):
     """main function that main code for vendor management will executed (lucas)"""
     while True:
@@ -104,7 +114,7 @@ def main(next_vendor_id):
                 print(error)
                 
         elif choice == 4:
-            pass 
+            break
         elif choice == 5:
             break
         
