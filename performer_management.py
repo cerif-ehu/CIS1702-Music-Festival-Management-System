@@ -64,7 +64,9 @@ def main(performer_id):
             print(f"There are {performer_id} performer records.")
             id_choice = input("Enter Performer ID To View: ")
             view_performer(id_choice)
+
         except ValueError as error:
             print(error)
+
 if __name__ == ("__main__"):
     main(performer_id)
