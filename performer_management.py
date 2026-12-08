@@ -12,6 +12,10 @@ performer_records = {
 # Performer Management Options Functions (Ashleigh)
 def add_performer(name, genre, email, performer_id):
 
+    # Checks If Performer Record Already Exists (Ashleigh)
+    if performer_id in performer_records:
+        raise ValueError("Performer Record Already Exists")
+
     # Checks If Any Fields Entered Are Empty (Ashleigh)
     if (not name.strip()) or (not genre.strip()) or (not email.strip()):
         raise ValueError("All fields must be filled out")
@@ -25,8 +29,14 @@ def add_performer(name, genre, email, performer_id):
     print("Added the following performer record:")
     print(f"{performer_id}: {performer_records[performer_id]}")
 
+def view_performer(id_choice):
+
+    # Checks If Entered Field Is An Integer (Ashleigh)
+    if not isinstance(id_choice, int):
+        raise ValueError("Insert a whole number for Performer ID")
+
 # Performer Management Mainloop (Ashleigh)
-def main():
+def main(performer_id):
     performer_choice = int(input("""
                                 // Performer Management Panel //
                                 
@@ -48,6 +58,13 @@ def main():
         performer_id += 1
         
         add_performer(name, genre, email, performer_id)
-        
+
+    elif performer_choice == 2:
+        try:
+            print(f"There are {performer_id} performer records.")
+            id_choice = input("Enter Performer ID To View: ")
+            view_performer(id_choice)
+        except ValueError as error:
+            print(error)
 if __name__ == ("__main__"):
-    main()
+    main(performer_id)
