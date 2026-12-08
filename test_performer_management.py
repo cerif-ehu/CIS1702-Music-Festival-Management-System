@@ -16,6 +16,13 @@ def test_add_performer():
         "Email": "test_email"
     }}
 
+def test_add_same_performer():
+    performer.performer_records.clear()
+    performer.add_performer("test_name", "test_genre", "test_email", 0)
+
+    with pytest.raises(ValueError):
+        performer.add_performer("test_name", "test_genre", "test_email", 0)
+
 def test_add_performer_empty_fields():
     performer.performer_records.clear()
     
