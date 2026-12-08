@@ -28,3 +28,8 @@ def test_add_performer_empty_fields():
     
     with pytest.raises(ValueError, match="All fields must be filled out"):
         performer.add_performer("", "", "", 0)
+
+def test_view_non_integer_performer():
+    
+    with pytest.raises(ValueError, match="Insert a whole number for Performer ID"):
+        performer.view_performer("test_id")
