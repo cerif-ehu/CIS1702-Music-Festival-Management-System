@@ -1,20 +1,23 @@
+import json
+from pathlib import Path
+
+stages_file = Path(__file__).parent / "stages.json"
+
 try:
-    with open("stages.txt", "r") as stage_file:
-        stages = stage_file.read().splitlines()
+    with open(stages_file, "r") as stage_file:
+        stages = json.load(stage_file)
 except FileNotFoundError:
-    stages = ["Stage Names:", "", "", "Stage Capacities:", "", "", "Stage Locations:", "", ""]
-    with open("stages.txt", "w") as stage_file:
-        stage_file.write("\n".join(stages))
+    stages = [["StageA","StageB","StageC"], [1200,2400,3600], ["Oswestry","Blackpool","Ormskirk"]]
+    with open(stages_file, "w") as stage_file:
+        json.dump(stages, stage_file)
+except json.JSONDecodeError:
+    stages = [["StageA","StageB","StageC"], [1200,2400,3600], ["Oswestry","Blackpool","Ormskirk"]]
+    with open(stages_file, "w") as stage_file:
+        json.dump(stages, stage_file)
 
-
-def read_values(line_number):
-    if line_number >= len(stages) or not stages[line_number]:
-        return []
-    return stages[line_number].split(",")
-
-stage_names = read_values(1)
-stage_capacities = read_values(4)
-stage_locations = read_values(7)
+stage_names = stages[0]
+stage_capacities = stages[1]
+stage_locations = stages[2]
 
 def view_stage(choice): # the stage index is found through id_find, and then used to print the corresponding data for names, capacities and locations (ceri)
     stage = id_find(choice)
@@ -44,12 +47,9 @@ def delete_stage(choice): #
     stage_locations.pop(stage)
     return dname
 
-def parse(): ## this function is run after each change and syncronises stages.txt with the lists in the session (ceri)
-    with open("stages.txt", "w") as stage_file:
-        names = ",".join(stage_names)
-        capacities = ",".join(stage_capacities)
-        locations = ",".join(stage_locations)
-        stage_file.write(f"Stage Names:\n{names}\n\nStage Capacities:\n{capacities}\n\nStage Locations:\n{locations}")
+def parse(): ## this function is run after each change and syncronises stages.json with the lists in the session (ceri)
+    with open(stages_file, "w") as stage_file:
+        json.dump([stage_names, stage_capacities, stage_locations], stage_file)
 
 def id_find(id):
     '''
@@ -142,7 +142,7 @@ def main():
         except (IndexError, ValueError) as error:
             print(error)
 
-        input("\nPress enter to return to the menu.")
+        input("Press enter to return to the menu.")
 
 if __name__ == "__main__":
     main()

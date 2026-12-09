@@ -1,8 +1,0 @@
-Stage Names:
-StageA,StageA
-
-Stage Capacities:
-1,2
-
-Stage Locations:
-none,no
