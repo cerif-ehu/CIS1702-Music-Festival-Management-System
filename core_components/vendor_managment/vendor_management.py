@@ -7,7 +7,7 @@ vendor_file = Path(__file__).parent / "vendors.json"
 vendor_records = {}
 
 def save_vendors():
-    with open("vendors.json", "w") as vendor_file:
+    with open(vendor_file, "w") as vendor_file:
         json.dump(vendor_records, vendor_file, indent = 4)
 
 def add_vendor(name, food_type, pitch_location, id):
@@ -88,7 +88,7 @@ def update_vendor(name, food_type, pitch_location, updating):
 def main():
     """main function that main code for vendor management will executed (lucas)"""
     global vendor_records
-    with open("vendors.json", "r") as vendor_file:
+    with open(vendor_file, "r") as vendor_file:
          vendor_records = json.load(vendor_file)
 
     next_vendor_id = len(vendor_records) 
