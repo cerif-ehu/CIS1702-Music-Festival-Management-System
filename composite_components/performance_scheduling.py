@@ -20,9 +20,8 @@ stage_locations = stage.stage_locations
 
 vendor_records = vendor.vendor_records
 
-vendor.main
 
-choice = input(""" 
+choice = int(input(""" 
 					what do you want to do 
 
 					1) assign schedule 
@@ -30,9 +29,12 @@ choice = input("""
 					3) view_stages
 					4) view vendors
 
-""")
-
-if choice == 2:
+"""))
+if choice == 1:
+	print("hi")
+elif choice == 2:
 	vendor.main() 
-if choice == 3:
-	stage.view_stage()
+elif choice == 3:
+	stage.view_stage(1)
+elif choice == 4:
+	vendor.vendor_view(1)
