@@ -1,36 +1,46 @@
 """This file will be used to store the code for the vendor management core component (lucas)"""
+import json 
+
 vendor_records = {}
-next_vendor_id = 0
+
+def save_vendors():
+    with open("vendors.json", "w") as vendor_file:
+        json.dump(vendor_records, vendor_file, indent = 4)
 
 def add_vendor(name, food_type, pitch_location, id):
     """Function that will add vendor information to vendor_records (lucas)"""
     
-    if id in vendor_records:
+    if str(id) in vendor_records:
                 raise ValueError("Vendor ID alreadyexists ")
             
     if not name.strip() or not food_type.strip() or not pitch_location.strip():
                 raise ValueError("All Fields must be filled out")
+    
+    vendor_records[str(id)] = {
+                    "Vendor ID": id,
+                    "Vendor Name": name,
+                    "Food Type": food_type,
+                    "Pitch Location": pitch_location
             
-    vendor_records[id] = {
-                "Vendor ID": id,
-                "Vendor Name": name,
-                "Food Type": food_type,
-                "Pitch Location": pitch_location
-        
-            }
-            
+                }
+    
+    save_vendors()
+          
     id += 1
+    print("Vendor added")
     return id 
         
 def delete_vendor(deleting):
     """Function to delete a chosen vendor from vendor_records (lucas)"""
     try:
-        int(deleting)
+         int(deleting)
     except ValueError:
         raise ValueError("Please enter a whole number")
     
     if deleting in vendor_records:
         del vendor_records[deleting]
+        save_vendors()
+        print(f"vendor {deleting} deleted")
     else:
         raise KeyError("Vendor ID not in records")
     
@@ -53,7 +63,7 @@ def view_vendor(viewing):
 def update_vendor(name, food_type, pitch_location, updating):
     """This code will update the chosen Vendors Information (lucas )"""
     try:
-        int(updating)
+         int(updating)
         
     except:
         raise ValueError("Vendor ID must be a whole number")
@@ -64,14 +74,21 @@ def update_vendor(name, food_type, pitch_location, updating):
                                         "Vendor Name": name,
                                         "Food Type": food_type,
                                         "Pitch Location": pitch_location}
+            save_vendors()
+            print(f"updated vendor {updating}")
         else:
             raise KeyError("Vendor not in records")
         
     else: 
         raise ValueError("All fields must be filled out")
     
-def main(next_vendor_id):
+def main():
     """main function that main code for vendor management will executed (lucas)"""
+    global vendor_records
+    with open("vendors.json", "r") as vendor_file:
+         vendor_records = json.load(vendor_file)
+
+    next_vendor_id = len(vendor_records) 
     while True:
         try:
             choice = int(input("""
@@ -92,7 +109,7 @@ def main(next_vendor_id):
                         food_type = input("Enter Food Type:")
                         pitch_location = input("Enter Pitch Location:")
                         next_vendor_id = add_vendor(vendor_name, food_type, pitch_location, next_vendor_id)
-                    
+                        
                 except ValueError as error:
                     print(error)      
             
@@ -108,6 +125,9 @@ def main(next_vendor_id):
                     
             elif choice == 3:
                 #catches KeyError from view_vendor (lucas)
+                print("Vendors to view: ")
+                for keys in vendor_records.keys():
+                    print(keys)
                 try:
                     viewing = input("Enter Vendor ID to view")
                     print(view_vendor(viewing))
@@ -128,6 +148,6 @@ def main(next_vendor_id):
                 break
         except ValueError:
             print("enter a whole number")
-        
+       
 if __name__ == "__main__": #initilizer will call main function when file is exeucuted (lucas)
-    main(next_vendor_id)
+    main()
