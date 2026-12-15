@@ -1,6 +1,6 @@
 """This file will be used to store all tests for vendor_management (lucas) """
 import pytest 
-import vendor_management as vendor
+import core_components.vendor_managment.vendor_management as vendor
 
 def test_add_single_vendor():
     
