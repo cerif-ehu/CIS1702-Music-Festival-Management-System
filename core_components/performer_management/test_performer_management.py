@@ -4,7 +4,7 @@ This file will be used to store all tests for performer_management.py
 """
 
 import pytest
-import core_components.performer_management.performer_management as performer
+import performer_management as performer
 
 def test_add_performer():
     performer.performer_records.clear()
