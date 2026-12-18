@@ -81,9 +81,9 @@ def item_print(action):
         print(f"{stgcount}. {i}")
     return input(f"\nEnter the stage number or the stage name to {action}: ") # the action parameter is to end the sentence with the purpose of the function e.g. "update it", "delete it" (ceri)
 
-def validate_stage(name, capacity, location, current_index=None):
+def validate_stage(name, capacity=None, location=None, current_index=None):
     if name == "" or capacity == "" or location == "": # checks that none of the fields are empty (ceri)
-        raise ValueError("Cannot have empty fields for stage name, capacity, or location")
+        raise ValueError("Cannot have empty fields!")
     if name in stage_names and (current_index == None or stage_names.index(name) != current_index):
         '''
         checks if the stage name already exists in stage_names
