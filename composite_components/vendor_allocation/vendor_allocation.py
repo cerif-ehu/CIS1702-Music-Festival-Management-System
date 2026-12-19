@@ -48,7 +48,8 @@ def main(vendor_file):
 			selection = input("Select Vendor ID to access") #variable for selection of vendor to access - (lucas)
 
 			# TODO: make validate_stage work?? maybe just make a new validation function (ceri)
-
+			
+			# TODO: add the code to make both vendors.json and stages.json one json file maybe called allocations.json - lucas()
 			# allocation_save(stage_choice, Vendor_ID, Pitch_Location) or something
 
 		elif choice == 2:
