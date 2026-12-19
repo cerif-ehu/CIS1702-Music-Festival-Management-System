@@ -1,4 +1,5 @@
 import sys
+import json 
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent.parent # shows sys where the root is, so that files from core_components (sibling directory) can be reached - ceri
@@ -18,7 +19,8 @@ stage_locations = stage.stage_locations
 
 vendor_records = vendor.vendor_records
 
-def main():
+# TODO: add each file path to be accessed into main function as parameter - (lucas)
+def main(vendor_file):
 	while True:
 		try:
 			choice = int(input(""" 
@@ -33,10 +35,18 @@ def main():
 			continue
 
 		if choice == 1:
-			stage_choice = int(input(stage.item_print("add a vendor to"))) # prints every existing stage and lets users pick its number or name (ceri)
-			stage.validate_stage(stage_choice)
+			#stage_choice = int(input(stage.item_print("add a vendor to"))) # prints every existing stage and lets users pick its number or name (ceri)
+			#stage.validate_stage(stage_choice)
 
 			# TODO: add a for loop/selector for a vendor (ceri)
+			with open(vendor_file, "r") as vendor_file:
+				vendor_records = json.load(vendor_file)
+
+			for vendor in vendor_records.keys():
+					print(vendor)
+
+			selection = input("Select Vendor ID to access") #variable for selection of vendor to access - (lucas)
+
 			# TODO: make validate_stage work?? maybe just make a new validation function (ceri)
 
 			# allocation_save(stage_choice, Vendor_ID, Pitch_Location) or something
@@ -44,7 +54,9 @@ def main():
 		elif choice == 2:
 			vendor.main() 
 		elif choice == 3:
-			sys.exit()
+			break
+		elif choice == 4:
+			break 
 
-if __name__ == "__main__":
-	main()
+if __name__ == "__main__": #initiator that runs when the file is executed - (lucas) 
+	main(vendor_file)
