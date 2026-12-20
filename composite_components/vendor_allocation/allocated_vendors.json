@@ -1,0 +1,16 @@
+{
+    "0": {
+        "Stage Name": "StageA", 
+        "Stage Location": "Ormskirk",
+        "Vendor Name": "Vendor 2",
+        "Food Type": "Burger",
+        "Pitch Location": "B"
+    },
+    "1": {
+        "Stage Name": "StageB", 
+        "Stage Location": "Aughton",
+        "Vendor Name": "Vendor 1",
+        "Food Type": "Hotdog",
+        "Pitch Location": "D"
+    }
+}

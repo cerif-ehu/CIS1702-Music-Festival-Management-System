@@ -1,0 +1,49 @@
+import pytest
+import vendor_allocation as allocate
+
+test_vendordict = { # test dictionary
+        "0": {
+        "Vendor ID": "0",
+        "Vendor Name": "Vendor 1",
+        "Food Type": "Burger",
+        "Pitch Location": "B"
+    }
+}
+
+test_stage_names = ["StageA"] # test lists
+test_stage_locations = ["Ormskirk"]
+
+def test_vendor_assign(): # checks that vendor_assign joins stage and  vendor data into a dictionary correctly (ceri)
+
+    stage_choice = "StageA"
+    vendor_choice = "Vendor 1"
+
+    allocate.assign(stage_choice, vendor_choice) # function that adds the allocation idk if two parameters is enough
+
+    assert allocate.allocation == {
+    "0": {
+        "Stage Name": "StageA",
+        "Stage Location": "Ormskirk",
+        "Vendor Name": "Vendor 1",
+        "Food Type": "Burger",
+        "Pitch Location": "B"
+        }
+    }
+
+def test_vendor_assign_not_in_list():
+    stage_choice = "nonexistent stage"
+    vendor_choice = "Vendor 1"
+
+    with pytest.raises(IndexError):
+        allocate.assign(stage_choice, vendor_choice)
+
+def test_vendor_assign_not_in_dictionary():
+    stage_choice = "StageA"
+    vendor_choice = "nonexistent vendor"
+
+    with pytest.raises(KeyError):
+        allocate.assign(stage_choice, vendor_choice)
+
+def test_view_allocations():
+    result = allocate.view_allocations(1)
+    assert all(value in result for value in ("StageA", "Ormskirk", "Vendor 1", "Burger", "B"))
