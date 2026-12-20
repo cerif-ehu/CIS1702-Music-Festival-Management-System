@@ -54,7 +54,6 @@ def delete_ticket():
 def menu():
     while True:
         choice = input(
-    print("Input received:", repr(choice))
     '''1. Add Ticket 
     2. View Tickets 
     3. Update Ticket 
@@ -76,3 +75,4 @@ def menu():
 
         elif choice == "5":
             break
+menu()
