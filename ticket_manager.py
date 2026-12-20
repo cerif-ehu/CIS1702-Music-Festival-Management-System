@@ -4,14 +4,14 @@ tickets = load_tickets()
 
 def add_ticket():
     
-    name = input("Enter ticket name: ")
-    price = float(input("Enter ticket price: "))
-    quantity = int(input("Enter ticket quantity: "))
+    ticket_name = input("Enter ticket name: ")
+    ticket_price = float(input("Enter ticket price: "))
+    ticket_quantity = int(input("Enter ticket quantity: "))
 
     ticket = {
-        "name": name,
-        "price": price,
-        "quantity": quantity    
+        "name": ticket_name,
+        "price": ticket_price,
+        "quantity": ticket_quantity    
         }
     
     tickets.append(ticket)
@@ -27,7 +27,7 @@ def view_tickets():
 
 def update_ticket():
     
-    name = input("Ticket to update: ")
+    ticket_name = input("Ticket to update: ")
     
     for ticket in tickets:
         
@@ -40,7 +40,7 @@ def update_ticket():
             
 def delete_ticket():
     
-    name = input("ticket to delete:")
+    ticket_name = input("ticket to delete:")
     
     for ticket in tickets:
         if ticket["name"] == name:
