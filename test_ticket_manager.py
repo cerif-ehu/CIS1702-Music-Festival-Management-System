@@ -12,3 +12,7 @@ def test_add_ticket():
     assert ticket.ticket_price == ["10"]
     assert ticket.ticket_quantity == ["10"]
     
+#value error if ticket name is empty
+def test_add_ticket_empty():
+    with pytest.raises(ValueError):
+        ticket.add_ticket("", "", "")
