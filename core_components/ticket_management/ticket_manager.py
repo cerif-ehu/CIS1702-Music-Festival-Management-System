@@ -21,8 +21,6 @@ def add_ticket():
     print("Ticket added")
     
 def view_tickets():
-
-    print("Tickets:", tickets)
     
     for ticket in tickets:
         print(ticket)
