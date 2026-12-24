@@ -10,13 +10,14 @@ if str(root) not in sys.path:
 from core_components.stage_management import stage_management as stage
 from core_components.vendor_management import vendor_management as vendor
 
-allocation_file = Path(__file__).parent / "allocated_vendors.json"
+allocation_file_path = Path(__file__).parent / "allocated_vendors.json"
 stages_file = Path(stage.__file__).parent / "stages.json"
-vendor_file = Path(vendor.__file__).parent / "vendors.json"
+vendor_file_path = Path(vendor.__file__).parent / "vendors.json"
 
-with open(vendor_file) as vendor_file:
+with open(vendor_file_path) as vendor_file:
 	vendor_records = json.load(vendor_file)
-with open(allocation_file) as allocation_file:
+		
+with open(allocation_file_path) as allocation_file:
 	allocation = json.load(allocation_file)
 
 stage_names = stage.stage_names
@@ -37,13 +38,13 @@ def validate(value, validation_type="stage", func=None):
 		func = main
 	if validation_type == "stage":
 			try:
-				valid = int(value) in range(1, len(stage_names) + 1)
+				valid = int(value) in range(0, len(stage_names))
 			except (TypeError, ValueError):
 				valid = False
 
 	elif validation_type == "vendor":
 			try:
-				valid = int(value) in range(1, len(vendor_records) + 1)
+				valid = int(value) in range(0, len(vendor_records))
 			except (TypeError, ValueError):
 				valid = False
 	else:
@@ -54,7 +55,7 @@ def validate(value, validation_type="stage", func=None):
 		func()
 
 # TODO: add each file path to be accessed into main function as parameter - (lucas)
-def main(vendor_file):
+def main():
 	while True:
 		try:
 			choice = int(input(""" 
@@ -69,25 +70,25 @@ def main(vendor_file):
 			continue
 
 		if choice == 1:
-			stage_input = stage.item_print("add a vendor to")  # get user input
+			stage_input = str(int(stage.item_print("add a vendor to")) - 1)  # get user input
 			validate(stage_input, "stage")  # validate before subtracting 1
 			stage_choice = (int(stage_input))  # safe to subtract now
 			print("\n")
 
 			for vendor_key in vendor_records:
 				print(f"	{(int(vendor_key) + 1)}. {vendor_records[vendor_key]['Vendor Name']}")
-			vendor_choice = int(input("\nEnter the vendor number: "))
+			vendor_choice = str(int(input("\nEnter the vendor number: ")) - 1)
 			validate(vendor_choice, "vendor")
 
 			newdictionary = {
 				"Stage Name": stage_names[stage_choice],
 				"Stage Location": stage_locations[stage_choice],
-				"Vendor Name": vendor_records[str(vendor_choice - 1)]['Vendor Name'],
-        		"Food Type": vendor_records[str(vendor_choice - 1)]['Food Type'],
-        		"Pitch Location": vendor_records[str(vendor_choice - 1)]['Pitch Location']
+				"Vendor Name": vendor_records[str(vendor_choice)]['Vendor Name'],
+        		"Food Type": vendor_records[str(vendor_choice)]['Food Type'],
+        		"Pitch Location": vendor_records[str(vendor_choice)]['Pitch Location']
 			}
 
-			confirm = int(input(f"""
+			confirm = input(f"""
 	Stage Name: {newdictionary['Stage Name']}
 	Stage Location: {newdictionary['Stage Location']}
 	
@@ -98,12 +99,14 @@ def main(vendor_file):
 Confirm booking?
 
 	1. Confirm
-	2. Exit"""))
-			main()
-
-			# TODO: Implement allocation logic to assign vendor to stage and save the allocation.
-
-			# TODO: Implement allocation_save(stage_choice, Vendor_ID, Pitch_Location)
+	2. Return to main menu """)
+			if confirm == "1":
+				allocation[str(len(allocation))] = newdictionary
+				with open(allocation_file_path, "w") as allocation_file:
+					json.dump(allocation, allocation_file, indent=4)
+				print("\nAllocation added")
+			else:
+				print("\nAllocation aborted")
 
 		elif choice == 2:
 			print(vendor_records)
