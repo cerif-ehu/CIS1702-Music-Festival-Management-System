@@ -44,6 +44,12 @@ def test_vendor_assign_not_in_dictionary():
     with pytest.raises(KeyError):
         allocate.assign(stage_choice, vendor_choice)
 
-def test_view_allocations():
-    result = allocate.view_allocations(1)
+def test_view_allocation():
+    result = allocate.view_allocation(1)
     assert all(value in result for value in ("StageA", "Ormskirk", "Vendor 1", "Burger", "B"))
+
+def test_view_allocation_not_in_dictionary():
+    view_choice = 500
+    with pytest.raises(KeyError or ValueError):
+        allocate.view_allocation(view_choice)
+

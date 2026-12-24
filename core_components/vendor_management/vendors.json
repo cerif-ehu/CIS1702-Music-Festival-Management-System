@@ -1,8 +1,17 @@
 {
     "0": {
-        "Vendor ID": "0",
-        "Vendor Name": "Vendor 2",
+        "Vendor Name": "Vendor 1",
         "Food Type": "Burger",
         "Pitch Location": "B"
+    },
+    "1": {
+        "Vendor Name": "Vendor 2",
+        "Food Type": "Hotdog",
+        "Pitch Location": "C"
+    },
+    "2": {
+        "Vendor Name": "Vendor 3",
+        "Food Type": "Donut",
+        "Pitch Location": "A"
     }
 }
