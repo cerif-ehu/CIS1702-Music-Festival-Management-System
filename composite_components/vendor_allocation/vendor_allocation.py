@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 
@@ -12,17 +13,50 @@ allocation_file = Path(__file__).parent / "allocated_vendors.json"
 stages_file = Path(stage.__file__).parent / "stages.json"
 vendor_file = Path(vendor.__file__).parent / "vendors.json"
 
+with open(vendor_file) as vendor_file:
+	vendor_records = json.load(vendor_file)
+with open(allocation_file) as allocation_file:
+	allocation = json.load(allocation_file)
+
 stage_names = stage.stage_names
 stage_capacities = stage.stage_capacities
 stage_locations = stage.stage_locations
 
-vendor_records = vendor.vendor_records
+def validate(value, validation_type="stage", func=None):
+	"""
+	This function checks if a name/value from either integer is valid. If not, it sends a message that indicates the data is invalid. (ceri)
+	
+	// PARAMETERS:
+
+	- value: the data to check, can either be a stage/performer name or ID
+	- validation_type: can be either "stage" or "vendor", depending on what is being checked. defaults to false
+	- func: the function to be ran if validation fails. this is used to restart the function, or redirect to main menu. defaults to main
+	"""
+	if func is None:
+		func = main
+	if validation_type == "stage":
+			try:
+				valid = int(value) in range(1, len(stage_names) + 1)
+			except (TypeError, ValueError):
+				valid = False
+
+	elif validation_type == "vendor":
+			try:
+				valid = int(value) in range(1, len(vendor_records) + 1)
+			except (TypeError, ValueError):
+				valid = False
+	else:
+		raise ValueError("validation_type must be 'stage' or 'vendor'")
+
+	if not valid:
+		input(f"{value} is not a registered {validation_type}. Press enter to continue: ")
+		func()
 
 def main():
 	while True:
 		try:
 			choice = int(input(""" 
-			Please pick an option 1-3:
+			Please pick an option 1-4:
 			1. Assign a Vendor
 			2. View Allocations
 			3. Remove Allocations
@@ -33,16 +67,44 @@ def main():
 			continue
 
 		if choice == 1:
-			stage_choice = int(input(stage.item_print("add a vendor to"))) # prints every existing stage and lets users pick its number or name (ceri)
-			stage.validate_stage(stage_choice)
+			stage_input = stage.item_print("add a vendor to")  # get user input
+			validate(stage_input, "stage")  # validate before subtracting 1
+			stage_choice = (int(stage_input))  # safe to subtract now
+			print("\n")
 
-			# TODO: add a for loop/selector for a vendor (ceri)
-			# TODO: make validate_stage work?? maybe just make a new validation function (ceri)
+			for vendor_key in vendor_records:
+				print(f"	{(int(vendor_key) + 1)}. {vendor_records[vendor_key]['Vendor Name']}")
+			vendor_choice = int(input("\nEnter the vendor number: "))
+			validate(vendor_choice, "vendor")
 
-			# allocation_save(stage_choice, Vendor_ID, Pitch_Location) or something
+			newdictionary = {
+				"Stage Name": stage_names[stage_choice],
+				"Stage Location": stage_locations[stage_choice],
+				"Vendor Name": vendor_records[str(vendor_choice - 1)]['Vendor Name'],
+        		"Food Type": vendor_records[str(vendor_choice - 1)]['Food Type'],
+        		"Pitch Location": vendor_records[str(vendor_choice - 1)]['Pitch Location']
+			}
+
+			confirm = int(input(f"""
+	Stage Name: {newdictionary['Stage Name']}
+	Stage Location: {newdictionary['Stage Location']}
+	
+	Vendor Name: {newdictionary['Vendor Name']}
+	Food Type: {newdictionary['Food Type']}
+	Pitch Location: {newdictionary['Pitch Location']}
+
+Confirm booking?
+
+	1. Confirm
+	2. Exit"""))
+			main()
+
+			# TODO: Implement allocation logic to assign vendor to stage and save the allocation.
+
+			# TODO: Implement allocation_save(stage_choice, Vendor_ID, Pitch_Location)
 
 		elif choice == 2:
-			vendor.main() 
+			print(vendor_records)
 		elif choice == 3:
 			sys.exit()
 
