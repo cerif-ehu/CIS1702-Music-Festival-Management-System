@@ -1,5 +1,6 @@
 import json
 import sys
+import json 
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent.parent # shows sys where the root is, so that files from core_components (sibling directory) can be reached - ceri
@@ -52,7 +53,8 @@ def validate(value, validation_type="stage", func=None):
 		input(f"{value} is not a registered {validation_type}. Press enter to continue: ")
 		func()
 
-def main():
+# TODO: add each file path to be accessed into main function as parameter - (lucas)
+def main(vendor_file):
 	while True:
 		try:
 			choice = int(input(""" 
@@ -106,7 +108,9 @@ Confirm booking?
 		elif choice == 2:
 			print(vendor_records)
 		elif choice == 3:
-			sys.exit()
+			break
+		elif choice == 4:
+			break 
 
 if __name__ == "__main__":
 	main()
