@@ -78,7 +78,7 @@ def item_print(action):
     stgcount = 0
     for i in stage_names:
         stgcount += 1
-        print(f"{stgcount}. {i}")
+        print(f"        {stgcount}. {i}")
     return input(f"\nEnter the stage number or the stage name to {action}: ") # the action parameter is to end the sentence with the purpose of the function e.g. "update it", "delete it" (ceri)
 
 def validate_stage(name, capacity=None, location=None, current_index=None):
