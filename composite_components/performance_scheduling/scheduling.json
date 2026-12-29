@@ -1,47 +1,32 @@
 {
-    "1":
-    {
-        "Performer Name": "Kevin Donaldson",
-        "Genre": "Rock",
+    "0": {
+        "Performer Name": "test_name",
+        "Genre": "test_genre",
         "Stage Name": "StageA",
-        "Stage Capacity": "1000",
+        "Stage Capacity": 1200,
         "Stage Location": "Ormskirk",
-        "Time Slot": [[2026,12,27],2]
+        "Time Slot": [
+            [
+                2026,
+                12,
+                31
+            ],
+            4
+        ]
     },
-    "2":
-    {
-        "Performer Name": "Amelia Turner",
-        "Genre": "Pop",
-        "Stage Name": "StageB",
-        "Stage Capacity": "750",
-        "Stage Location": "Liverpool",
-        "Time Slot": [[2026,12,27],3]
-    },
-    "3":
-    {
-        "Performer Name": "Marcus Reed",
-        "Genre": "Jazz",
-        "Stage Name": "StageC",
-        "Stage Capacity": "500",
-        "Stage Location": "Manchester",
-        "Time Slot": [[2026,12,28],1]
-    },
-    "4":
-    {
-        "Performer Name": "Sofia Chen",
-        "Genre": "Indie",
+    "1": {
+        "Performer Name": "test_name2",
+        "Genre": "test_genre2",
         "Stage Name": "StageA",
-        "Stage Capacity": "1000",
-        "Stage Location": "Ormskirk",
-        "Time Slot": [[2026,12,28],2]
-    },
-    "5":
-    {
-        "Performer Name": "The Northern Lights",
-        "Genre": "Electronic",
-        "Stage Name": "StageB",
-        "Stage Capacity": "750",
-        "Stage Location": "Liverpool",
-        "Time Slot": [[2026,12,29],4]
+        "Stage Capacity": 1200,
+        "Stage Location": "Oswestry",
+        "Time Slot": [
+            [
+                2,
+                3,
+                2
+            ],
+            10
+        ]
     }
 }

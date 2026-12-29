@@ -69,7 +69,7 @@ def id_find(id):
         raise IndexError(f"Stage number out of range: {number}")
     return number - 1 # subtracts 1 as lists start at 0, but item_print starts from 1 (ceri)
 
-def item_print(action):
+def item_print(action, customword=False):
     '''
     this function prints the current stages into enumerated lists in a way that can be found by id_find.
     it's done this way so that the user has the option to either input the stage name or its number, minimising the risk of user error.
@@ -78,8 +78,11 @@ def item_print(action):
     stgcount = 0
     for i in stage_names:
         stgcount += 1
-        print(f"{stgcount}. {i}")
-    return input(f"\nEnter the stage number or the stage name to {action}: ") # the action parameter is to end the sentence with the purpose of the function e.g. "update it", "delete it" (ceri)
+        print(f"    {stgcount}. {i}")
+    if customword == True:
+        return input(f"\n{action}: ")
+    else:
+        return input(f"\nEnter the stage number or the stage name to {action}: ") # the action parameter is to end the sentence with the purpose of the function e.g. "update it", "delete it" (ceri)
 
 def validate_stage(name, capacity, location, current_index=None):
     if name == "" or capacity == "" or location == "": # checks that none of the fields are empty (ceri)
