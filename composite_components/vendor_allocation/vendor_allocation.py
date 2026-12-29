@@ -24,6 +24,7 @@ stage_names = stage.stage_names
 stage_capacities = stage.stage_capacities
 stage_locations = stage.stage_locations
 
+
 def validate(value, validation_type="stage", func=None):
 	"""
 	This function checks if a name/value from either integer is valid. If not, it sends a message that indicates the data is invalid. (ceri)
@@ -56,13 +57,15 @@ def validate(value, validation_type="stage", func=None):
 
 # TODO: add each file path to be accessed into main function as parameter - (lucas)
 def main():
-	while True:
+ with open (allocation_file_path, "r") as allocation_file:
+     newdictionary = json.load(allocation_file)        
+ while True:
 		try:
 			choice = int(input(""" 
 			Please pick an option 1-4:
 			1. Assign a Vendor
-			2. View Allocations
-			3. View a Allocations
+			2. View a Allocation
+			3. View all Allocations
 			4. Remove Allocations
 			5. Exit
 			"""))
@@ -130,7 +133,16 @@ Confirm booking?
 					amount += 1
     
 		elif choice == 4:
-				break
+			for key in allocation.keys():
+				print(key)
+    
+			allocation_chosen = str(input("which allocation ID do you want to delete: "))
+
+			with open(allocation_file_path, "w") as allocation_file:
+				del(newdictionary[allocation_chosen])
+    
+				json.dump(newdictionary, allocation_file, indent=4)
+
 		elif choice == 5:
 				break 
 
