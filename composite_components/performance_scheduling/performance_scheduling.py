@@ -23,6 +23,22 @@ stage_locations = stage.stage_locations
 
 time_slots = ["12:00 - 13:00","13:00 - 14:00","14:00 - 15:00","15:00 - 16:00","16:00 - 17:00","17:00 - 18:00","18:00 - 19:00","19:00 - 20:00", "20:00 - 21:00", "21:00 - 22:00", "22:00 - 23:00", "23:00 - 00:00"]
       
+def add_schedule(performer: int, stage: int, year: int, month: int, day: int, time_slot: int):
+
+    new_record = {
+    "Performer Name": performer_records[str(performer)]["Performer Name"],
+    "Genre": performer_records[str(performer)]["Genre"],
+    "Stage Name": stage_names[stage],
+    "Stage Capacity": stage_capacities[stage],
+    "Stage Location": stage_locations[stage],
+    "Time Slot": [[year,month,day],time_slot]
+}
+
+    scheduling_records[str(len(scheduling_records))] = new_record
+    with open(scheduling_file_path, "w") as performer_path:
+        json.dump(scheduling_records, performer_path, indent=4)
+        # !!IMPORTANT TODO: MAKE THIS STOP WIPING THE FILE (it works in debug mode only??)
+    print("\nSchedule added!")
 
 def main():
     while True:
@@ -39,14 +55,21 @@ def main():
             continue
 
         if choice == 1:
-            #print("\nAvailable Performers:\n")
-            for i in performer_records:
-                print(f"	{i}. {performer_records[str(i)]['Performer Name']} ({performer_records[str(i)]['Performer Name']})")
-            performer_choice = int(input("Select a performer: "))
-
-            stage_input = str(int(stage.item_print("use")) - 1)  # get user input
-			#validate(stage_input, "stage")
-            stage_choice = (int(stage_input))  # safe to subtract now
+            try:
+                for i in performer_records:
+                    print(f"	{i}. {performer_records[str(i)]['Performer Name']} ({performer_records[str(i)]['Performer Name']})")
+                performer_choice = int(input("Select a performer: "))
+                if str(performer_choice) not in performer_records:
+                     return KeyError
+            except (ValueError, KeyError):
+                 print("Error: Must be a number, and in the list of available performers. Returning to main menu\n")
+                 main()
+            try:
+                stage_choice = int(stage.item_print("Select a stage", True)) - 1
+                if not stage_names[stage_choice]:
+                     return(IndexError)
+            except (ValueError, IndexError):
+                 print("hi")
 
             day = int(input("Select a day (1-31): "))
             count = 0
@@ -58,18 +81,42 @@ def main():
 
             count = 0
             for i in time_slots:
-                if [[year,month,day],count] in scheduling_records.items():
-                     print("Duplicate entry found")
-                     continue
+                schedule_key = f"[[{year},{month},{day}],{count}]"
+                # TODO: make duplicate entry identification actually work (ceri)
+                if schedule_key in scheduling_records.values():
+                    print("Duplicate entry found")
+                    continue
                 count += 1
                 print(f"{count}. {i}")
             time_slot_choice = (int(input("Select a time slot: ")) - 1)
 
+            confirm = int(input(f"""
+    Performer Name: {performer_records[str(performer_choice)]["Performer Name"]}
+    Performer Genre: {performer_records[str(performer_choice)]["Genre"]}
+
+    Stage Name: {stage_names[stage_choice]}
+    Stage Capacity: {stage_capacities[stage_choice]}
+    Stage Location: {stage_locations[stage_choice]}
+
+    Time Slot: {month} {day} {year}, {time_slot_choice}
+
+    Confirm Schedule?
+
+    1. Confirm
+    2. Return to main menu """))
+            try:
+                if confirm == 1: # not integer so that it redirects user to menu on blank entry
+                    add_schedule(performer_choice, stage_choice, year, month, day, time_slot_choice)
+                else:
+                    print(f"\nSchedule aborted")
+            except ValueError:
+                print("\nSchedule aborted")
+
         if choice == 2:
             print("view_performance()")
 
-        if choice == 3:
+        if choice == 3 or choice == 4:
             sys.exit()
 
 if __name__ == "__main__":
-	main()
+    main()
