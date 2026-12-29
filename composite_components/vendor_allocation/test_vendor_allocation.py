@@ -14,13 +14,13 @@ test_stage_names = ["StageA"] # test lists
 test_stage_locations = ["Ormskirk"]
 
 def test_vendor_assign(): # checks that vendor_assign joins stage and  vendor data into a dictionary correctly (ceri)
-
+    newdictionary = {}
     stage_choice = "StageA"
     vendor_choice = "Vendor 1"
 
-    allocate.assign(stage_choice, vendor_choice) # function that adds the allocation idk if two parameters is enough
+    allocate.assign(stage_choice, vendor_choice, newdictionary) # function that adds the allocation idk if two parameters is enough
 
-    assert allocate.allocation == {
+    assert newdictionary == {
     "0": {
         "Stage Name": "StageA",
         "Stage Location": "Ormskirk",
