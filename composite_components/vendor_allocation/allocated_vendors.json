@@ -40,5 +40,12 @@
         "Vendor Name": "Vendor 1",
         "Food Type": "Burger",
         "Pitch Location": "B"
+    },
+    "6": {
+        "Stage Name": "StageA",
+        "Stage Location": "Oswestry",
+        "Vendor Name": "Vendor 3",
+        "Food Type": "Donut",
+        "Pitch Location": "A"
     }
 }
