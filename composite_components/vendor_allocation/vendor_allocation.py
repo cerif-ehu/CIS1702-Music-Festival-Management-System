@@ -24,6 +24,40 @@ stage_names = stage.stage_names
 stage_capacities = stage.stage_capacities
 stage_locations = stage.stage_locations
 
+def assign(stage_choice, vendor_choice, newdictionary):
+   length = len(newdictionary) 
+   new = str(length) 
+   print("ID assinged", new)
+   newdictionary[new] = {
+				"Stage Name": stage_names[stage_choice],
+				"Stage Location": stage_locations[stage_choice],
+				"Vendor Name": vendor_records[str(vendor_choice)]['Vendor Name'],
+				"Food Type": vendor_records[str(vendor_choice)]['Food Type'],
+				"Pitch Location": vendor_records[str(vendor_choice)]['Pitch Location']
+			}
+   
+   confirm = input(f"""
+			Stage Name: {newdictionary[new]['Stage Name']}
+			Stage Location: {newdictionary[new]['Stage Location']}
+			
+			Vendor Name: {newdictionary[new]['Vendor Name']}
+			Food Type: {newdictionary[new]['Food Type']}
+			Pitch Location: {newdictionary[new]['Pitch Location']}
+		
+		Confirm booking?
+		
+			1. Confirm
+			2. Return to main menu """)
+   
+   if confirm == "1":
+					with open(allocation_file_path, "w") as allocation_file:
+						json.dump(newdictionary, allocation_file, indent=4)
+					print("\nAllocation added")
+					return newdictionary
+					
+     
+   else:
+					print("\nAllocation aborted")
 
 def validate(value, validation_type="stage", func=None):
 	"""
@@ -84,33 +118,8 @@ def main():
 			vendor_choice = str(int(input("\nEnter the vendor number: ")) - 1)
 			validate(vendor_choice, "vendor")
 
-			newdictionary = {
-				"Stage Name": stage_names[stage_choice],
-				"Stage Location": stage_locations[stage_choice],
-				"Vendor Name": vendor_records[str(vendor_choice)]['Vendor Name'],
-        		"Food Type": vendor_records[str(vendor_choice)]['Food Type'],
-        		"Pitch Location": vendor_records[str(vendor_choice)]['Pitch Location']
-			}
-
-			confirm = input(f"""
-	Stage Name: {newdictionary['Stage Name']}
-	Stage Location: {newdictionary['Stage Location']}
-	
-	Vendor Name: {newdictionary['Vendor Name']}
-	Food Type: {newdictionary['Food Type']}
-	Pitch Location: {newdictionary['Pitch Location']}
-
-Confirm booking?
-
-	1. Confirm
-	2. Return to main menu """)
-			if confirm == "1":
-				allocation[str(len(allocation))] = newdictionary
-				with open(allocation_file_path, "w") as allocation_file:
-					json.dump(allocation, allocation_file, indent=4)
-				print("\nAllocation added")
-			else:
-				print("\nAllocation aborted")
+			newdictionary = assign(stage_choice, vendor_choice, newdictionary)
+			
 
 		elif choice == 2:
 				for key in allocation.keys():
@@ -121,16 +130,10 @@ Confirm booking?
 					print(key, ":", value)
 
 		elif choice == 3:
-       
-				length = len(allocation)
-       		
-				for i in range(0,length-1):
-					amount = 0
-					print("=" * 12)
-					for key, value in allocation[str(amount)].items():
-							print(key, value)
-						
-					amount += 1
+
+				for key, value in allocation.items():
+							print("=" * 12)
+							print(key, value)	
     
 		elif choice == 4:
 			for key in allocation.keys():
