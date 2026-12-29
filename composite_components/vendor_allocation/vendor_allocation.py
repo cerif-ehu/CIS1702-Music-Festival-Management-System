@@ -62,8 +62,9 @@ def main():
 			Please pick an option 1-4:
 			1. Assign a Vendor
 			2. View Allocations
-			3. Remove Allocations
-			4. Exit
+			3. View a Allocations
+			4. Remove Allocations
+			5. Exit
 			"""))
 		except ValueError:
 			input("Error: Please pick a number from 1 to 4.")
@@ -109,11 +110,29 @@ Confirm booking?
 				print("\nAllocation aborted")
 
 		elif choice == 2:
-			print(vendor_records)
+				for key in allocation.keys():
+					print(key)
+     
+				allocation_chosen = str(input("Enter which allocation ID to view"))
+				for key , value in allocation[allocation_chosen].items():
+					print(key, ":", value)
+
 		elif choice == 3:
-			break
+       
+				length = len(allocation)
+       		
+				for i in range(0,length-1):
+					amount = 0
+					print("=" * 12)
+					for key, value in allocation[str(amount)].items():
+							print(key, value)
+						
+					amount += 1
+    
 		elif choice == 4:
-			break 
+				break
+		elif choice == 5:
+				break 
 
 if __name__ == "__main__":
 	main()
