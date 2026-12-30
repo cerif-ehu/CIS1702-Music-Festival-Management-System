@@ -6,12 +6,10 @@ stages_file = Path(__file__).parent / "stages.json"
 try:
     with open(stages_file, "r") as stage_file:
         stages = json.load(stage_file)
-except FileNotFoundError:
-    stages = [["StageA","StageB","StageC"], [1200,2400,3600], ["Oswestry","Blackpool","Ormskirk"]]
+except (FileNotFoundError, json.JSONDecodeError):
+    stages = [[][][]]
     with open(stages_file, "w") as stage_file:
         json.dump(stages, stage_file)
-except json.JSONDecodeError:
-    stages = [["StageA","StageB","StageC"], [1200,2400,3600], ["Oswestry","Blackpool","Ormskirk"]]
     with open(stages_file, "w") as stage_file:
         json.dump(stages, stage_file)
 
